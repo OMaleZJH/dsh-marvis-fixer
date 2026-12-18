@@ -1,0 +1,30 @@
+{
+  "name": "@local/dsh-marvis-fixer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Windows 网络环境修复工具：一键治理系统代理、腾讯系风控、Chrome 直连、Antigravity 代理与区域补丁。",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "scripts/*.ps1",
+    "scripts/patchlib/*.py",
+    "docs",
+    "icon.svg"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/cordis": "~4.1.0"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  }
+}

@@ -1,0 +1,6 @@
+# dsh-marvis-fixer bundle layer: mounts one Host plugin that registers a
+# `marvis_fix` tool for network / proxy / DNS / app-launcher repair.
+- insert:
+    - id: marvis-fixer
+      name: '@local/dsh-marvis-fixer'
+      config: {}

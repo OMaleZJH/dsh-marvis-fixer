@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Network fixer",
+    "description": "Adds a marvis_fix tool that repairs recurring Windows network problems: Tencent Marvis risk-control, Chrome failing to open Google, and Antigravity login or TLS timeouts. Call the marvis_fix tool with a target to use it."
+  }
+}

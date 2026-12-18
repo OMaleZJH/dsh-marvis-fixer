@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "网络环境修复器",
+    "description": "为 DSH 增加一个 marvis_fix 工具，一键修复 Windows 上腾讯 Marvis 风控、Chrome 打不开 Google、Antigravity 登录失败与 TLS 超时等网络/代理问题。运行 marvis_fix 工具并指定 target 使用。"
+  }
+}
