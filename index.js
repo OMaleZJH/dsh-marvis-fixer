@@ -72,6 +72,16 @@ async function executeFix(args, exec) {
   if (!TARGETS.includes(target)) {
     return { ok: false, error: `unknown target ${target}`, targets: TARGETS }
   }
+  // This plugin drives WinINET / PowerShell / taskkill and is Windows-only.
+  // Fail closed with a clear message instead of letting scripts silently no-op.
+  if (process.platform !== 'win32') {
+    return {
+      ok: false,
+      platform: process.platform,
+      error: 'marvis_fix requires Windows. The system-proxy registry, PowerShell scripts, and process control it uses have no equivalent on macOS/Linux. No changes were made.',
+      targets: TARGETS,
+    }
+  }
   const scriptArgs = [String(port), args.antigravity_exe || '']
   const result = await runScript(script, scriptArgs)
   return digest(result)

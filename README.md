@@ -1,5 +1,18 @@
 # DSH Marvis Fixer
 
+> ## ⚠️ 先看这里：适用边界
+>
+> - **仅支持 Windows 10/11**。工具在 macOS / Linux 上会直接返回 `requires Windows` 错误，不做任何改动（不会静默失败）。
+> - **需要 DeepSeek Harness 0.2.2-rc.x**（依赖其 `dsh-tools` 工具注册 API）。更早或差异较大的版本可能无法注册工具。
+> - **只修复"代理/DNS/软件启动"层面的问题**，每个动作依赖目标软件已安装：
+>   - `chrome_proxy` 需要 Google Chrome 装在标准路径；
+>   - `antigravity_proxy` / `antigravity_repatch` 需要已安装 Antigravity；
+>   - `proxy_restart` 需要有 Clash 系代理内核（如 Clash Verge / FlClash / 飞鸟 ApexCore）在监听混合端口。
+> - 缺失依赖时脚本会返回明确的 `error` 状态，**不会崩溃也不会假装成功**。
+> - 改系统代理注册表、结束进程等操作**可能需要管理员权限**；权限不足会返回明确错误。
+>
+> 如果你的环境不符合上面几条，这个插件帮不上忙——这不是故障，是设计范围。
+
 一个 DeepSeek Harness (DSH) Host 插件，为你的 DSH Agent 增加一个 `marvis_fix` 工具，用来一键修复 Windows 上反复出现的网络/代理问题。
 
 这些问题来自真实排障过程：腾讯 Marvis 风控、Chrome 打不开 Google、Google Antigravity 登录失败区域限制、以及 Antigravity 的 TLS 握手超时。插件把这些修复动作封装成幂等、可重复执行的工具。
